@@ -1,31 +1,25 @@
 import { useState } from "react"
 import { api } from "./services/api"
-import {
 import { useSearchParams } from "react-router-dom";
 
 // Components
 export const Sessoes = () => {
     const [searchParams] = useSearchParams();
-    const filmeId 
+  const filmeId = searchParams.get('filmeId');
+  const navigate = useNavigate();
 
-    //Carregar os dados da pagina
-    const [sessoes, setSessoes] = useState([]);
+  const [sessoes, setSessoes] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-    //Funcao que le da API
-    const carregarSessoes = async () => {
-        try {
-            const data = await api.sessoes.listarPorFilme(filmeId);
-        }
-        catch (err) {
-            console.error
-
-        }
+  const carregarSessoes = async () => {
+    try {
+      setSessoes(await api.sessoes.listarPorFilme(filmeId));
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
     }
-
-    useEffect(
-        () => { carregarSessoes() },
-        []
-    )
+  };
 
      return (
         <div className="movie-card glass glass-hover">
@@ -59,7 +53,5 @@ export const Sessoes = () => {
         </div>
     );
 };
-
-}
 
 export default Sessoes

@@ -5,16 +5,16 @@ import { createContex, useContext, useState } from "react";
 const authContext = createContext();
 
 //2. Criar um Peovider
-    export const authprovider = { children } => 
+export const AuthProvider = ({ children }) => {
 
-        //Dados do usuario, função de login, função de logout
-        const salvo = localStorage.getItem('user');
-        const [user, setUser] = useState(salvo ? JSON.parse(salvo) : null)
+    //Dados do usuario, função de login, função de logout
+    const salvo = localStorage.getItem('user');
+    const [user, setUser] = useState(salvo ? JSON.parse(salvo) : null)
 
-         const login = (dados) => {
+    const login = (dados) => {
         const usuario = { nome: dados.nome, cargo: dados.cargo };
         localStorage.setItem('token', dados.token)
-        localStorage.setItem('user' , JSON.stringify(usuario))
+        localStorage.setItem('user', JSON.stringify(usuario))
 
         setUser(usuario)
     }
@@ -26,7 +26,7 @@ const authContext = createContext();
 
     // Return 
     return (
-        <authContext.Provider value={{ user =, login, logout }}>
+        <authContext.Provider value={{ user, login, logout }}>
             {children}
         </authContext.Provider>
     );

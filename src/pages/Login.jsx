@@ -1,22 +1,25 @@
-Login.jsx:
+// https://plastic-end-f7d.notion.site/CineSenai-Guia-do-Projeto-42b9c70694388167ba4ae8ee5d2289d7?pvs=73
 
-import { Link,usenavigate } from 'react-router-dom';
+
+
+import { Link, useNavigate } from 'react-router-dom';
 import './Login.css';
 import { useState } from 'react';
-import { api } from "../services/api";
-import { useAuth } from '../Context/AuthContext';
+import { api } from "./services/api";
+import { useAuth } from '../context/AuthContext';
+
 
 export const Login = () => {
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
 
-    const [erro, setErro] = useState("")
+    const [erro, setErro] = useState("");
 
-    const { login } = useAuth();
+    const {login} = useAuth();
 
     const navigate = useNavigate();
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         // Evita que a pagina recarregue
         e.preventDefault();
 
@@ -26,10 +29,11 @@ export const Login = () => {
         }
 
         try {
-           const dados = await api.auth.login(email, senha) login(dados)
-           navigate("/")
+          const dados = await  api.auth.login(email, senha)
+          login(dados)
+          navigate("/")
         } catch (err) {
-            setErro(err.Message)
+            setErro(err.message)
         }
 
     };
@@ -50,15 +54,14 @@ export const Login = () => {
                         />
                     </div>
 
-
-<p style={{ color: '#f87171', marginBottom: '1rem' }}>{erro}</p>
-
                     <div className="form-group">
                         <label htmlFor="senha">Senha</label>
                         <input id="senha" type="password" className="form-control"
                             value={senha} onChange={(e) => setSenha(e.target.value)}
                         />
                     </div>
+
+                    {erro && <p style={{ color: '#f87171', marginBottom: '1rem' }}>{erro}</p>}
 
                     <button type="submit" className="btn btn-primary login-submit-btn">Entrar</button>
                 </form>
@@ -72,24 +75,3 @@ export const Login = () => {
 };
 
 export default Login;
-
-
-
-
--------------------------------------------------------------
-Login.css
-
-/* ============================================================
-   Login.css: estilos da página de login e cadastro
-   ============================================================ */
-
-.login-subtitle {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-}
-
-.login-submit-btn {
-    width: 100%;
-    margin-top: 1rem;
-    padding: 0.85rem;
-}

@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { api } from "./services/api"
 import { useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 // Components
 export const Sessoes = () => {
